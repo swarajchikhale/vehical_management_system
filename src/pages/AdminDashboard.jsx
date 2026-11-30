@@ -96,6 +96,16 @@ export const AdminDashboard = () => {
     link.remove();
   };
 
+  const handleExportJSON = () => {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(vehicles, null, 2));
+    const link = document.createElement("a");
+    link.setAttribute("href", dataStr);
+    link.setAttribute("download", `drivepulse_fleet_${new Date().toISOString().split('T')[0]}.json`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
   return (
     <div className="container fade-in" style={{ padding: '3rem 1.5rem' }}>
       {/* Admin Title */}
@@ -123,7 +133,10 @@ export const AdminDashboard = () => {
             <RotateCcw size={15} /> Refresh Feed
           </button>
           <button className="btn btn-secondary" onClick={handleExportCSV} title="Export system fleet metrics as downloadable CSV summary">
-            <Download size={16} /> Export Report
+            <Download size={16} /> Export CSV
+          </button>
+          <button className="btn btn-secondary" onClick={handleExportJSON} title="Export system fleet inventory as JSON schema">
+            <FileText size={16} /> Export JSON
           </button>
           <button className="btn btn-primary" onClick={() => setShowAddVehicleModal(true)}>
             <Plus size={18} /> Add New Vehicle
