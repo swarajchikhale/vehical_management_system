@@ -182,12 +182,12 @@ This project is licensed under the **MIT License**.
 
 ---
 
-## 📜 Recent Release Commits (v3.6.0 - Passenger Capacity & Assurance Standard)
+## 📜 Recent Release Commits (v3.7.0 - EV Analytics & Rapid Fleet Maintenance)
 
-1. `Add vehicle seating and luggage capacity formatting utilities` - Adds formatSeatingCapacity and formatLuggageCapacity helpers in `src/utils/formatters.js`.
-2. `Add passenger seating and luggage capacity specification tags to vehicle cards` - Displays seating count and boot space tags in `src/pages/Vehicles.jsx`.
-3. `Add zero-deductible insurance and daily sanitization badges to footer metadata` - Adds sanitization and zero-deductible cover pills in `src/components/Footer.jsx`.
-4. `Add interactive master rental agreement verification badge to customer portal` - Adds clickable signed rental agreement terms overview in `src/pages/CustomerDashboard.jsx`.
-5. `Update README architecture documentation and recent commit release log` - Documents v3.6.0 release commits and architecture notes.
+1. `Add battery driving range and fast charging speed formatting utilities` - Adds formatBatteryRange and formatChargingSpeed helpers in `src/utils/formatters.js`.
+2. `Add estimated battery driving range and charging speed badge to vehicle cards` - Displays EV battery driving range and charging speed pills in `src/pages/Vehicles.jsx`.
+3. `Add dispatch distance radius filter buttons to mechanic search panel` - Adds radius filtering pills (5 km, 15 km, All Districts) in `src/pages/MechanicServices.jsx`.
+4. `Add quick maintenance toggle button to admin fleet table actions` - Enables rapid one-click maintenance state toggles in `src/pages/AdminDashboard.jsx`.
+5. `Update README architecture documentation and recent commit release log` - Documents v3.7.0 release commits and architecture notes.
 
 
