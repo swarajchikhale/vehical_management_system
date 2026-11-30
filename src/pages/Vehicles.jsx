@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
-import { formatINR, getStatusBadgeClass, getStatusLabel, formatMileage, formatFuelType, calculateFuelSavings, formatSafetyRating, formatSeatingCapacity, formatLuggageCapacity, formatBatteryRange, formatChargingSpeed } from '../utils/formatters';
+import { formatINR, getStatusBadgeClass, getStatusLabel, formatMileage, formatFuelType, calculateFuelSavings, formatSafetyRating, formatSeatingCapacity, formatLuggageCapacity, formatBatteryRange, formatChargingSpeed, formatTireHealth, formatOdometerReading } from '../utils/formatters';
 
 import { Search, Filter, Calendar, CheckCircle, Shield, AlertCircle, X, DollarSign, Star } from 'lucide-react';
 
@@ -293,6 +293,12 @@ export const Vehicles = ({ setActiveTab }) => {
                 </span>
                 <span style={{ background: 'var(--bg-secondary)', padding: '0.1rem 0.45rem', borderRadius: '4px', border: '1px solid var(--border-color)', color: 'var(--accent-cyan)' }} title={formatChargingSpeed(vehicle.fuel_type)}>
                   🔋 {formatBatteryRange(vehicle.fuel_type)}
+                </span>
+                <span style={{ background: 'var(--bg-secondary)', padding: '0.1rem 0.45rem', borderRadius: '4px', border: '1px solid var(--border-color)' }} title="Multi-point digital tire tread depth inspection verified">
+                  🛞 {formatTireHealth(vehicle.tire_tread)}
+                </span>
+                <span style={{ background: 'var(--bg-secondary)', padding: '0.1rem 0.45rem', borderRadius: '4px', border: '1px solid var(--border-color)' }} title="Certified odometer mileage reading">
+                  📍 {formatOdometerReading(vehicle.odometer)}
                 </span>
                 {calculateFuelSavings(vehicle.fuel_type) > 0 && (
                   <span style={{ background: 'rgba(6, 182, 212, 0.1)', padding: '0.1rem 0.45rem', borderRadius: '4px', border: '1px solid rgba(6, 182, 212, 0.25)', color: 'var(--accent-cyan)', fontWeight: 600 }} title="Estimated daily commuting fuel cost savings compared to traditional petrol">
