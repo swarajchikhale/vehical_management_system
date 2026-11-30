@@ -75,6 +75,12 @@ export const Home = ({ setActiveTab, onBookVehicle }) => {
               <span style={{ background: 'var(--bg-glass)', border: '1px solid var(--border-color)', padding: '0.35rem 0.75rem', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
                 <CheckCircle2 size={13} color="var(--accent-cyan)" /> Instant SMS Confirmation
               </span>
+              <span style={{ background: 'var(--bg-glass)', border: '1px solid var(--border-color)', padding: '0.35rem 0.75rem', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }} title="Fast digital lock-box key pickup available at all transit hubs">
+                <CheckCircle2 size={13} color="var(--accent-emerald)" /> Contactless Keyless Pickup
+              </span>
+              <span style={{ background: 'var(--bg-glass)', border: '1px solid var(--border-color)', padding: '0.35rem 0.75rem', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }} title="All daily rates include transparent GST billing and zero hidden surcharges">
+                <Zap size={13} color="var(--accent-amber)" /> Zero Hidden Surcharges
+              </span>
               <span onClick={() => setActiveTab('vehicles')} style={{ cursor: 'pointer', background: 'var(--bg-glass)', border: '1px solid var(--border-color)', padding: '0.35rem 0.75rem', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }} title="Browse luxury SUV and sedan fleet category">
                 <Award size={13} color="var(--accent-amber)" /> Luxury SUV &amp; Sedans
               </span>
