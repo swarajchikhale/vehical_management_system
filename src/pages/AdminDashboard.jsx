@@ -365,9 +365,19 @@ export const AdminDashboard = () => {
                         </select>
                       </td>
                       <td style={{ padding: '1rem', textAlign: 'right' }}>
-                        <button className="btn btn-danger btn-sm" onClick={() => deleteVehicle(v.id)}>
-                          <Trash2 size={14} />
-                        </button>
+                        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.4rem' }}>
+                          <button
+                            className="btn btn-secondary btn-sm"
+                            title={v.status === 'maintenance' ? 'Restore vehicle to Available' : 'Set status to Maintenance'}
+                            style={{ padding: '0.3rem 0.55rem' }}
+                            onClick={() => updateVehicleStatus(v.id, v.status === 'maintenance' ? 'available' : 'maintenance')}
+                          >
+                            <Wrench size={13} color={v.status === 'maintenance' ? 'var(--accent-amber)' : 'var(--text-muted)'} />
+                          </button>
+                          <button className="btn btn-danger btn-sm" onClick={() => deleteVehicle(v.id)} title="Delete vehicle">
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
