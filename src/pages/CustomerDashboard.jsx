@@ -224,6 +224,9 @@ export const CustomerDashboard = ({ setActiveTab }) => {
                         {copiedBookingId === b.id ? '✓ Ref Copied' : 'Copy Ref'}
                       </span>
                       <span>• Dates: <strong>{formatDateIN(b.start_date)}</strong> to <strong>{formatDateIN(b.end_date)}</strong> ({b.total_days} Days)</span>
+                      <span className="badge badge-available" style={{ fontSize: '0.68rem', padding: '0.1rem 0.4rem' }}>
+                        🛣 Unlimited Mileage
+                      </span>
                     </p>
                     {b.notes && <div style={{ fontSize: '0.8rem', color: 'var(--text-subtle)', marginTop: '0.25rem' }}>Note: {b.notes}</div>}
                   </div>
