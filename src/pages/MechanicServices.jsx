@@ -245,6 +245,13 @@ export const MechanicServices = ({ setActiveTab }) => {
                 </div>
               </div>
 
+              {/* Service Inclusions Strip */}
+              <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', margin: '0.5rem 0 0.85rem 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <span style={{ background: 'var(--bg-glass)', border: '1px solid var(--border-color)', padding: '0.15rem 0.45rem', borderRadius: '4px' }}>✓ 32-Point Diagnostics</span>
+                <span style={{ background: 'var(--bg-glass)', border: '1px solid var(--border-color)', padding: '0.15rem 0.45rem', borderRadius: '4px' }}>✓ On-Site Battery Jump</span>
+                <span style={{ background: 'var(--bg-glass)', border: '1px solid var(--border-color)', padding: '0.15rem 0.45rem', borderRadius: '4px' }}>✓ 30-Day Labor Warranty</span>
+              </div>
+
               <button type="submit" className={`btn ${isEmergency ? 'btn-danger' : 'btn-primary'}`} style={{ width: '100%', marginTop: '0.5rem' }}>
                 <Wrench size={18} /> {isEmergency ? 'DISPATCH EMERGENCY MECHANIC NOW' : 'Schedule Service Request'}
               </button>
