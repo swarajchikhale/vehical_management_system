@@ -16,6 +16,7 @@ export const MechanicServices = ({ setActiveTab }) => {
   const [isEmergency, setIsEmergency] = useState(false);
   const [submittedTicket, setSubmittedTicket] = useState(null);
   const [mechSearchTerm, setMechSearchTerm] = useState('');
+  const [distanceRadius, setDistanceRadius] = useState('all');
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -295,6 +296,32 @@ export const MechanicServices = ({ setActiveTab }) => {
                   <X size={14} />
                 </button>
               )}
+            </div>
+
+            <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
+              {[
+                { id: 'all', label: 'All Districts' },
+                { id: '5km', label: 'Within 5 km' },
+                { id: '15km', label: 'Within 15 km' }
+              ].map(rad => (
+                <button
+                  key={rad.id}
+                  type="button"
+                  onClick={() => setDistanceRadius(rad.id)}
+                  style={{
+                    padding: '0.2rem 0.55rem',
+                    borderRadius: '4px',
+                    border: '1px solid var(--border-color)',
+                    background: distanceRadius === rad.id ? 'var(--accent-primary)' : 'var(--bg-secondary)',
+                    color: distanceRadius === rad.id ? '#ffffff' : 'var(--text-muted)',
+                    fontSize: '0.75rem',
+                    fontWeight: 600,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {rad.label}
+                </button>
+              ))}
             </div>
 
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '1rem', fontWeight: 600 }}>
