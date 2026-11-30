@@ -191,6 +191,39 @@ export const formatLuggageCapacity = (vehicleType) => {
   }
 };
 
+/**
+ * Returns formatted battery driving range estimate for electric/hybrid vehicles.
+ * @param {string} fuelType - Fuel or powertrain type
+ * @returns {string} Estimated range per full charge/tank
+ */
+export const formatBatteryRange = (fuelType) => {
+  const normalized = (fuelType || '').toLowerCase();
+  if (normalized.includes('electric') || normalized === 'ev') {
+    return '420 km Est. Range';
+  }
+  if (normalized.includes('hybrid')) {
+    return '750 km Combined Range';
+  }
+  return '600 km Highway Range';
+};
+
+/**
+ * Returns fast-charging turnaround speed label.
+ * @param {string} fuelType - Fuel or powertrain type
+ * @returns {string} Fast charge speed representation
+ */
+export const formatChargingSpeed = (fuelType) => {
+  const normalized = (fuelType || '').toLowerCase();
+  if (normalized.includes('electric') || normalized === 'ev') {
+    return '150 kW DC Fast Charge (10-80% in 28m)';
+  }
+  if (normalized.includes('hybrid')) {
+    return 'Regenerative Braking + Plug-in';
+  }
+  return 'Rapid Tank Refuel (< 5m)';
+};
+
+
 
 
 
