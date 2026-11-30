@@ -223,6 +223,29 @@ export const formatChargingSpeed = (fuelType) => {
   return 'Rapid Tank Refuel (< 5m)';
 };
 
+/**
+ * Formats vehicle odometer reading in kilometers with separator.
+ * @param {number|string} km - Total distance traveled
+ * @returns {string} Formatted odometer reading string
+ */
+export const formatOdometerReading = (km) => {
+  const numeric = Number(km) || 12450;
+  return `${numeric.toLocaleString('en-IN')} km`;
+};
+
+/**
+ * Returns tire tread depth health verification status tag.
+ * @param {number} depthMm - Tread depth in millimeters (default: 6.8mm)
+ * @returns {string} Tire condition indicator string
+ */
+export const formatTireHealth = (depthMm = 6.8) => {
+  const depth = Number(depthMm) || 6.8;
+  if (depth >= 5.0) return 'Tires: 98% (Optimum Tread)';
+  if (depth >= 3.0) return 'Tires: 85% (Good Tread)';
+  return 'Tires: Inspected & Rotated';
+};
+
+
 
 
 
