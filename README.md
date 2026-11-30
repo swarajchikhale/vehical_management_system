@@ -182,12 +182,15 @@ This project is licensed under the **MIT License**.
 
 ---
 
-## 📜 Recent Release Commits (v3.7.0 - EV Analytics & Rapid Fleet Maintenance)
+## 📜 Recent Release Commits (v3.8.0 - Fleet Health Inspection & Cryptographic Invoicing)
 
-1. `Add battery driving range and fast charging speed formatting utilities` - Adds formatBatteryRange and formatChargingSpeed helpers in `src/utils/formatters.js`.
-2. `Add estimated battery driving range and charging speed badge to vehicle cards` - Displays EV battery driving range and charging speed pills in `src/pages/Vehicles.jsx`.
-3. `Add dispatch distance radius filter buttons to mechanic search panel` - Adds radius filtering pills (5 km, 15 km, All Districts) in `src/pages/MechanicServices.jsx`.
-4. `Add quick maintenance toggle button to admin fleet table actions` - Enables rapid one-click maintenance state toggles in `src/pages/AdminDashboard.jsx`.
-5. `Update README architecture documentation and recent commit release log` - Documents v3.7.0 release commits and architecture notes.
+1. `Add vehicle odometer and tire tread health formatting utilities` - Adds formatOdometerReading and formatTireHealth in `src/utils/formatters.js`.
+2. `Add odometer reading and tire tread inspection badges to vehicle catalog cards` - Displays mileage and tire tread depth tags in `src/pages/Vehicles.jsx`.
+3. `Add roadside diagnostic inclusion tags to service dispatch form` - Adds 32-point diagnostics and warranty pills in `src/pages/MechanicServices.jsx`.
+4. `Add contactless keyless pickup and zero hidden surcharges assurance pills` - Adds customer trust assurance pills in `src/pages/Home.jsx`.
+5. `Add unlimited mileage allowance badge to customer booking reservations` - Highlights unlimited mileage inclusion in `src/pages/CustomerDashboard.jsx`.
+6. `Add cryptographic SHA-256 seal and timestamp validation line to invoice modal` - Implements cryptographic invoice audit trail in `src/components/InvoiceModal.jsx`.
+7. `Add fleet inventory JSON export button alongside CSV reporting in admin center` - Adds one-click full JSON fleet data export in `src/pages/AdminDashboard.jsx`.
+8. `Update README architecture documentation and recent commit release log` - Documents v3.8.0 release commits and architecture notes.
 
 
