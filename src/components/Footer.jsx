@@ -114,8 +114,11 @@ export const Footer = ({ setActiveTab }) => {
             <span className="badge badge-available" style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem' }} title="Average WebSocket and API heartbeat latency">
               ⚡ 24ms API Latency
             </span>
+            <span className="badge badge-confirmed" style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem' }} title="Real-time fleet telemetry monitoring active">
+              🛰 Telemetry Ready
+            </span>
             <span className="badge badge-assigned" style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem' }}>
-              v3.4.0 Stable
+              v3.9.0 Stable
             </span>
           </div>
           <button
