@@ -182,15 +182,12 @@ This project is licensed under the **MIT License**.
 
 ---
 
-## 📜 Recent Release Commits (v3.8.0 - Fleet Health Inspection & Cryptographic Invoicing)
+## 📜 Recent Release Commits (v3.9.0 - Fleet Utilization & Drivetrain Telemetry)
 
-1. `Add vehicle odometer and tire tread health formatting utilities` - Adds formatOdometerReading and formatTireHealth in `src/utils/formatters.js`.
-2. `Add odometer reading and tire tread inspection badges to vehicle catalog cards` - Displays mileage and tire tread depth tags in `src/pages/Vehicles.jsx`.
-3. `Add roadside diagnostic inclusion tags to service dispatch form` - Adds 32-point diagnostics and warranty pills in `src/pages/MechanicServices.jsx`.
-4. `Add contactless keyless pickup and zero hidden surcharges assurance pills` - Adds customer trust assurance pills in `src/pages/Home.jsx`.
-5. `Add unlimited mileage allowance badge to customer booking reservations` - Highlights unlimited mileage inclusion in `src/pages/CustomerDashboard.jsx`.
-6. `Add cryptographic SHA-256 seal and timestamp validation line to invoice modal` - Implements cryptographic invoice audit trail in `src/components/InvoiceModal.jsx`.
-7. `Add fleet inventory JSON export button alongside CSV reporting in admin center` - Adds one-click full JSON fleet data export in `src/pages/AdminDashboard.jsx`.
-8. `Update README architecture documentation and recent commit release log` - Documents v3.8.0 release commits and architecture notes.
+1. `Add transmission type and insurance tier formatting utilities` - Adds formatTransmissionType and formatInsuranceTier helpers in `src/utils/formatters.js`.
+2. `Display dynamic transmission and insurance tier tags on vehicle cards` - Replaces static labels with dynamic drivetrain and insurance coverage tags in `src/pages/Vehicles.jsx`.
+3. `Update footer release version badge and add telemetry status indicator` - Updates version pill to v3.9.0 and adds Telemetry Ready badge in `src/components/Footer.jsx`.
+4. `Add live fleet utilization progress bar to admin active rentals KPI card` - Displays real-time percentage utilization bar in `src/pages/AdminDashboard.jsx`.
+5. `Update README architecture documentation and recent commit release log` - Documents v3.9.0 release commits and architecture notes.
 
 
