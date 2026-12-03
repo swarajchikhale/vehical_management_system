@@ -245,6 +245,39 @@ export const formatTireHealth = (depthMm = 6.8) => {
   return 'Tires: Inspected & Rotated';
 };
 
+/**
+ * Formats vehicle transmission type label cleanly.
+ * @param {string} transmission - 'automatic', 'manual', 'cvt', 'dct'
+ * @returns {string} Human-readable transmission type
+ */
+export const formatTransmissionType = (transmission) => {
+  const normalized = (transmission || 'automatic').toLowerCase().trim();
+  switch (normalized) {
+    case 'manual':
+      return '6-Speed Manual';
+    case 'cvt':
+      return 'CVT Automatic';
+    case 'dct':
+      return 'Dual-Clutch (DCT)';
+    default:
+      return 'Automatic';
+  }
+};
+
+/**
+ * Returns formatted comprehensive insurance protection tier label.
+ * @param {string} vehicleType - Vehicle category type
+ * @returns {string} Insurance tier summary
+ */
+export const formatInsuranceTier = (vehicleType) => {
+  const normalized = (vehicleType || '').toLowerCase();
+  if (normalized === 'bus' || normalized === 'truck') {
+    return 'Commercial Fleet Cover';
+  }
+  return 'Zero-Dep Comprehensive';
+};
+
+
 
 
 
