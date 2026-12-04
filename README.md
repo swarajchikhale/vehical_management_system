@@ -182,15 +182,12 @@ This project is licensed under the **MIT License**.
 
 ---
 
-## 📜 Recent Release Commits (v3.10.0 - Multi-Day Rental Discounts & Dispatch Zone Filtering)
+## 📜 Recent Release Commits (v3.11.0 - GST Split Utilities, Accessible Toasts & Admin Date Standardization)
 
-1. `Add multi-day rental discount calculation helper to formatters` - Adds tiered 5% weekly and 10% bi-weekly discount calculations in `src/utils/formatters.js`.
-2. `Integrate automated multi-day rental discount breakdown in booking modal` - Applies and displays multi-day reservation savings in `src/pages/Vehicles.jsx`.
-3. `Add live available fleet count badge to navbar Rental Fleet tab` - Displays available vehicle count indicator on navigation tab in `src/components/Navbar.jsx`.
-4. `Highlight multi-day rental savings on home vehicle service card` - Adds 10% multi-day discount highlight in `src/pages/Home.jsx`.
-5. `Add 30-day service warranty badge to completed customer repair tickets` - Shows active parts and labor warranty pill in `src/pages/CustomerDashboard.jsx`.
-6. `Implement functional distance radius filtering and zone tags for mechanics` - Connects radius filter buttons and displays mechanic proximity tags in `src/pages/MechanicServices.jsx`.
-7. `Add pending pickup count and SLA score to mechanic assigned jobs card` - Enhances mechanic KPI summary card in `src/pages/MechanicDashboard.jsx`.
-8. `Update README architecture documentation and recent commit release log` - Documents v3.10.0 release commits and architecture notes.
+1. `Add CGST and SGST 18% split calculation helper to formatters` - Adds formatGstBreakdown tax breakdown helper in `src/utils/formatters.js`.
+2. `Add hover pause timer and ARIA live region accessibility to toast component` - Pauses auto-dismiss countdown on mouse hover and resets progress cleanly in `src/components/Toast.jsx`.
+3. `Add active booking and resolved ticket sub-metrics to customer KPI cards` - Displays active reservation and resolved ticket counts in `src/pages/CustomerDashboard.jsx`.
+4. `Standardize booking date formatting in admin reservations oversight table` - Formats booking start and end dates with formatDateIN in `src/pages/AdminDashboard.jsx`.
+5. `Update README architecture documentation and recent commit release log` - Documents v3.11.0 release commits and architecture notes.
 
 
