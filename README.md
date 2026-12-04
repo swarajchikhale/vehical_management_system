@@ -182,12 +182,15 @@ This project is licensed under the **MIT License**.
 
 ---
 
-## 📜 Recent Release Commits (v3.9.0 - Fleet Utilization & Drivetrain Telemetry)
+## 📜 Recent Release Commits (v3.10.0 - Multi-Day Rental Discounts & Dispatch Zone Filtering)
 
-1. `Add transmission type and insurance tier formatting utilities` - Adds formatTransmissionType and formatInsuranceTier helpers in `src/utils/formatters.js`.
-2. `Display dynamic transmission and insurance tier tags on vehicle cards` - Replaces static labels with dynamic drivetrain and insurance coverage tags in `src/pages/Vehicles.jsx`.
-3. `Update footer release version badge and add telemetry status indicator` - Updates version pill to v3.9.0 and adds Telemetry Ready badge in `src/components/Footer.jsx`.
-4. `Add live fleet utilization progress bar to admin active rentals KPI card` - Displays real-time percentage utilization bar in `src/pages/AdminDashboard.jsx`.
-5. `Update README architecture documentation and recent commit release log` - Documents v3.9.0 release commits and architecture notes.
+1. `Add multi-day rental discount calculation helper to formatters` - Adds tiered 5% weekly and 10% bi-weekly discount calculations in `src/utils/formatters.js`.
+2. `Integrate automated multi-day rental discount breakdown in booking modal` - Applies and displays multi-day reservation savings in `src/pages/Vehicles.jsx`.
+3. `Add live available fleet count badge to navbar Rental Fleet tab` - Displays available vehicle count indicator on navigation tab in `src/components/Navbar.jsx`.
+4. `Highlight multi-day rental savings on home vehicle service card` - Adds 10% multi-day discount highlight in `src/pages/Home.jsx`.
+5. `Add 30-day service warranty badge to completed customer repair tickets` - Shows active parts and labor warranty pill in `src/pages/CustomerDashboard.jsx`.
+6. `Implement functional distance radius filtering and zone tags for mechanics` - Connects radius filter buttons and displays mechanic proximity tags in `src/pages/MechanicServices.jsx`.
+7. `Add pending pickup count and SLA score to mechanic assigned jobs card` - Enhances mechanic KPI summary card in `src/pages/MechanicDashboard.jsx`.
+8. `Update README architecture documentation and recent commit release log` - Documents v3.10.0 release commits and architecture notes.
 
 
