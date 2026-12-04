@@ -297,6 +297,23 @@ export const calculateMultiDayDiscount = (days, subtotal) => {
   return { discountRate: 0, discountAmount: 0, label: '' };
 };
 
+/**
+ * Splits standard 18% GST into equal 9% CGST and 9% SGST tax components.
+ * @param {number} taxableAmount - Subtotal eligible for GST
+ * @returns {{ cgst: number, sgst: number, totalGst: number }}
+ */
+export const formatGstBreakdown = (taxableAmount) => {
+  const base = Number(taxableAmount) || 0;
+  const cgst = Math.round(base * 0.09 * 100) / 100;
+  const sgst = Math.round(base * 0.09 * 100) / 100;
+  return {
+    cgst,
+    sgst,
+    totalGst: Math.round((cgst + sgst) * 100) / 100
+  };
+};
+
+
 
 
 
