@@ -5,7 +5,8 @@ import { Car, Wrench, Shield, User, Sparkles, Sun, Moon, Clock, HelpCircle, X } 
 
 export const Navbar = ({ activeTab, setActiveTab }) => {
   const { currentUser, switchRole } = useAuth();
-  const { bookings = [], services = [] } = useData() || {};
+  const { vehicles = [], bookings = [], services = [] } = useData() || {};
+  const availableFleetCount = vehicles.filter(v => v.status === 'available').length;
   
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('dp_theme') || 'dark';
@@ -110,10 +111,23 @@ export const Navbar = ({ activeTab, setActiveTab }) => {
           <button 
             className={`btn btn-sm ${activeTab === 'vehicles' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setActiveTab('vehicles')}
-            style={{ borderRadius: '9999px', padding: '0.45rem 1rem' }}
+            style={{ borderRadius: '9999px', padding: '0.45rem 1rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
             title="Browse available vehicle rental inventory"
           >
             <Car size={15} /> Rental Fleet
+            {availableFleetCount > 0 && (
+              <span style={{
+                fontSize: '0.68rem',
+                padding: '0.08rem 0.4rem',
+                borderRadius: '9999px',
+                background: activeTab === 'vehicles' ? 'rgba(255,255,255,0.22)' : 'rgba(16, 185, 129, 0.16)',
+                color: activeTab === 'vehicles' ? '#ffffff' : 'var(--accent-emerald)',
+                fontWeight: 700,
+                lineHeight: 1.2
+              }}>
+                {availableFleetCount}
+              </span>
+            )}
           </button>
           <button 
             className={`btn btn-sm ${activeTab === 'mechanics' ? 'btn-primary' : 'btn-secondary'}`}
