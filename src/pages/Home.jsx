@@ -195,6 +195,7 @@ export const Home = ({ setActiveTab, onBookVehicle }) => {
                 <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={16} color="var(--accent-emerald)" /> Instant date booking</li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={16} color="var(--accent-emerald)" /> Comprehensive insurance</li>
                 <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={16} color="var(--accent-emerald)" /> Clean & inspected fleet</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><CheckCircle2 size={16} color="var(--accent-emerald)" /> Up to 10% multi-day savings</li>
               </ul>
               <button className="btn btn-secondary" style={{ width: '100%' }} onClick={() => setActiveTab('vehicles')}>
                 Explore Vehicles
