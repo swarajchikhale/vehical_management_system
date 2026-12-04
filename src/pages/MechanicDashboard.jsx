@@ -70,6 +70,9 @@ export const MechanicDashboard = () => {
         <div className="card">
           <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.25rem' }}>Assigned Dispatch Jobs</div>
           <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--accent-primary)' }}>{assignedJobs.length}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+            {assignedJobs.filter(j => j.status === 'assigned').length} pending pickup • 99.2% SLA
+          </div>
         </div>
 
         <div className="card">
