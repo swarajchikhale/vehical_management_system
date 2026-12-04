@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useData } from '../context/DataContext';
 import { InvoiceModal } from '../components/InvoiceModal';
-import { formatINR, getStatusBadgeClass, getStatusLabel } from '../utils/formatters';
+import { formatINR, formatDateIN, getStatusBadgeClass, getStatusLabel } from '../utils/formatters';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, ArcElement, BarElement } from 'chart.js';
 import { Line, Bar } from 'react-chartjs-2';
 import { Shield, Car, Wrench, DollarSign, Plus, Edit, Trash2, CheckCircle, XCircle, FileText, UserCheck, AlertTriangle, X, Search, Download, RotateCcw } from 'lucide-react';
@@ -429,7 +429,7 @@ export const AdminDashboard = () => {
                   <td style={{ padding: '1rem', fontWeight: 700 }}>#{b.id}</td>
                   <td style={{ padding: '1rem' }}>{b.user_name}</td>
                   <td style={{ padding: '1rem' }}>{b.vehicle_name}</td>
-                  <td style={{ padding: '1rem', fontSize: '0.82rem' }}>{b.start_date} to {b.end_date}</td>
+                  <td style={{ padding: '1rem', fontSize: '0.82rem' }}>{formatDateIN(b.start_date)} to {formatDateIN(b.end_date)}</td>
                   <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--accent-cyan)' }}>{formatINR(b.total_cost)}</td>
                   <td style={{ padding: '1rem' }}>
                     <span className={`badge badge-${b.status}`}>{b.status}</span>
