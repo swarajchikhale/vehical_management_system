@@ -308,10 +308,15 @@ export const CustomerDashboard = ({ setActiveTab }) => {
               return (
                 <div key={s.id} className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                   <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
                       <h3 style={{ fontSize: '1.15rem' }}>Ticket #{s.id} - {s.vehicle_model}</h3>
                       <span className={`badge badge-${s.status}`}>{s.status.replace('_', ' ')}</span>
                       {s.is_emergency && <span className="badge badge-maintenance">URGENT EMERGENCY</span>}
+                      {s.status === 'completed' && (
+                        <span className="badge badge-available" style={{ fontSize: '0.7rem' }} title="30-day parts and labor service warranty active">
+                          🛡 30-Day Service Warranty
+                        </span>
+                      )}
                     </div>
                     <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
                       Problem: {s.problem_description}
