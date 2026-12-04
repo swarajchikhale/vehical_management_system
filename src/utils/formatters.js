@@ -277,6 +277,27 @@ export const formatInsuranceTier = (vehicleType) => {
   return 'Zero-Dep Comprehensive';
 };
 
+/**
+ * Calculates multi-day rental discount rate and amount for extended bookings.
+ * @param {number} days - Total rental days
+ * @param {number} subtotal - Gross subtotal before discount and tax
+ * @returns {{ discountRate: number, discountAmount: number, label: string }}
+ */
+export const calculateMultiDayDiscount = (days, subtotal) => {
+  const validDays = Number(days) || 0;
+  const validSubtotal = Number(subtotal) || 0;
+  if (validDays >= 14) {
+    const discountAmount = Math.round(validSubtotal * 0.10 * 100) / 100;
+    return { discountRate: 0.10, discountAmount, label: '10% Bi-Weekly Saver' };
+  }
+  if (validDays >= 7) {
+    const discountAmount = Math.round(validSubtotal * 0.05 * 100) / 100;
+    return { discountRate: 0.05, discountAmount, label: '5% Weekly Saver' };
+  }
+  return { discountRate: 0, discountAmount: 0, label: '' };
+};
+
+
 
 
 
