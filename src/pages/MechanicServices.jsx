@@ -332,27 +332,48 @@ export const MechanicServices = ({ setActiveTab }) => {
             </div>
 
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '1rem', fontWeight: 600 }}>
-              Showing {mechanics.filter(m => m.name.toLowerCase().includes(mechSearchTerm.toLowerCase()) || m.specialization.toLowerCase().includes(mechSearchTerm.toLowerCase()) || (m.phone && m.phone.includes(mechSearchTerm))).length} of {mechanics.length} certified mechanics
+              {(() => {
+                const visibleMechanics = mechanics.filter(m => {
+                  const matchesQuery = m.name.toLowerCase().includes(mechSearchTerm.toLowerCase()) || m.specialization.toLowerCase().includes(mechSearchTerm.toLowerCase()) || (m.phone && m.phone.includes(mechSearchTerm));
+                  const estDistanceKm = m.distance_km ?? ((Number(m.id) % 3) * 4 + 3);
+                  const matchesRadius = distanceRadius === 'all' || (distanceRadius === '5km' && estDistanceKm <= 5) || (distanceRadius === '15km' && estDistanceKm <= 15);
+                  return matchesQuery && matchesRadius;
+                });
+                return `Showing ${visibleMechanics.length} of ${mechanics.length} certified mechanics`;
+              })()}
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {mechanics
-                .filter(m => m.name.toLowerCase().includes(mechSearchTerm.toLowerCase()) || m.specialization.toLowerCase().includes(mechSearchTerm.toLowerCase()) || (m.phone && m.phone.includes(mechSearchTerm)))
-                .map(m => (
-                  <div key={m.id} style={{ background: 'var(--bg-glass)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)', padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div>
-                      <h4 style={{ fontSize: '1rem', margin: 0 }}>{m.name}</h4>
-                      <span style={{ fontSize: '0.8rem', color: 'var(--accent-primary)' }}>{m.specialization}</span>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.2rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                        <CheckCircle2 size={12} color="var(--accent-emerald)" /> {m.experience_years} yrs exp • {formatINR(m.hourly_rate, false)}/hr • <Star size={12} color="var(--accent-amber)" fill="var(--accent-amber)" /> {m.rating} ({m.total_reviews} reviews)
+                .filter(m => {
+                  const matchesQuery = m.name.toLowerCase().includes(mechSearchTerm.toLowerCase()) || m.specialization.toLowerCase().includes(mechSearchTerm.toLowerCase()) || (m.phone && m.phone.includes(mechSearchTerm));
+                  const estDistanceKm = m.distance_km ?? ((Number(m.id) % 3) * 4 + 3);
+                  const matchesRadius = distanceRadius === 'all' || (distanceRadius === '5km' && estDistanceKm <= 5) || (distanceRadius === '15km' && estDistanceKm <= 15);
+                  return matchesQuery && matchesRadius;
+                })
+                .map(m => {
+                  const estDistanceKm = m.distance_km ?? ((Number(m.id) % 3) * 4 + 3);
+                  return (
+                    <div key={m.id} style={{ background: 'var(--bg-glass)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)', padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                          <h4 style={{ fontSize: '1rem', margin: 0 }}>{m.name}</h4>
+                          <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.45rem', borderRadius: '4px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--accent-cyan)', fontWeight: 600 }}>
+                            ~{estDistanceKm} km away
+                          </span>
+                        </div>
+                        <span style={{ fontSize: '0.8rem', color: 'var(--accent-primary)' }}>{m.specialization}</span>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.2rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                          <CheckCircle2 size={12} color="var(--accent-emerald)" /> {m.experience_years} yrs exp • {formatINR(m.hourly_rate, false)}/hr • <Star size={12} color="var(--accent-amber)" fill="var(--accent-amber)" /> {m.rating} ({m.total_reviews} reviews)
+                        </div>
                       </div>
-                    </div>
 
-                    <span className={`badge ${getStatusBadgeClass(m.availability)}`}>
-                      {getStatusLabel(m.availability)}
-                    </span>
-                  </div>
-                ))}
+                      <span className={`badge ${getStatusBadgeClass(m.availability)}`}>
+                        {getStatusLabel(m.availability)}
+                      </span>
+                    </div>
+                  );
+                })}
             </div>
           </div>
 
