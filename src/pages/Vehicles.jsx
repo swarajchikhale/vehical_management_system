@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
-import { formatINR, getStatusBadgeClass, getStatusLabel, formatMileage, formatFuelType, calculateFuelSavings, formatSafetyRating, formatSeatingCapacity, formatLuggageCapacity, formatBatteryRange, formatChargingSpeed, formatTireHealth, formatOdometerReading, formatTransmissionType, formatInsuranceTier } from '../utils/formatters';
+import { formatINR, getStatusBadgeClass, getStatusLabel, formatMileage, formatFuelType, calculateFuelSavings, formatSafetyRating, formatSeatingCapacity, formatLuggageCapacity, formatBatteryRange, formatChargingSpeed, formatTireHealth, formatOdometerReading, formatTransmissionType, formatInsuranceTier, calculateMultiDayDiscount } from '../utils/formatters';
 
 import { Search, Filter, Calendar, CheckCircle, Shield, AlertCircle, X, DollarSign, Star } from 'lucide-react';
 
@@ -41,15 +41,17 @@ export const Vehicles = ({ setActiveTab }) => {
 
   // Calculate pricing
   const calculateCost = () => {
-    if (!selectedVehicle || !startDate || !endDate) return { days: 0, subtotal: 0, tax: 0, total: 0 };
+    if (!selectedVehicle || !startDate || !endDate) return { days: 0, subtotal: 0, discountAmount: 0, discountLabel: '', tax: 0, total: 0 };
     const start = new Date(startDate);
     const end = new Date(endDate);
     const diffTime = Math.abs(end - start);
     const days = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
-    const subtotal = days * selectedVehicle.rent_price;
-    const tax = Math.round(subtotal * 0.18 * 100) / 100;
-    const total = subtotal + tax;
-    return { days, subtotal, tax, total };
+    const grossSubtotal = days * selectedVehicle.rent_price;
+    const { discountAmount, label: discountLabel } = calculateMultiDayDiscount(days, grossSubtotal);
+    const discountedSubtotal = Math.max(0, grossSubtotal - discountAmount);
+    const tax = Math.round(discountedSubtotal * 0.18 * 100) / 100;
+    const total = discountedSubtotal + tax;
+    return { days, subtotal: grossSubtotal, discountAmount, discountLabel, tax, total };
   };
 
   const handleBookingSubmit = (e) => {
@@ -430,6 +432,12 @@ export const Vehicles = ({ setActiveTab }) => {
                     <span style={{ color: 'var(--text-muted)' }}>Subtotal:</span>
                     <span>{formatINR(pricing.subtotal)}</span>
                   </div>
+                  {pricing.discountAmount > 0 && (
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', marginBottom: '0.4rem', color: 'var(--accent-emerald)', fontWeight: 600 }}>
+                      <span>Multi-Day Discount ({pricing.discountLabel}):</span>
+                      <span>-{formatINR(pricing.discountAmount)}</span>
+                    </div>
+                  )}
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', marginBottom: '0.6rem' }}>
                     <span style={{ color: 'var(--text-muted)' }}>GST Tax (18%):</span>
                     <span>{formatINR(pricing.tax)}</span>
