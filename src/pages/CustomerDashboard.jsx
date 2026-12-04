@@ -82,6 +82,9 @@ export const CustomerDashboard = ({ setActiveTab }) => {
           <div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800 }}>{userBookings.length}</div>
             <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Rental Reservations</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--accent-primary)', fontWeight: 600, marginTop: '0.15rem' }}>
+              {userBookings.filter(b => b.status === 'active' || b.status === 'confirmed').length} active / upcoming
+            </div>
           </div>
         </div>
 
@@ -92,6 +95,9 @@ export const CustomerDashboard = ({ setActiveTab }) => {
           <div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800 }}>{userServices.length}</div>
             <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Service Tickets</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--accent-amber)', fontWeight: 600, marginTop: '0.15rem' }}>
+              {userServices.filter(s => s.status === 'completed').length} resolved
+            </div>
           </div>
         </div>
 
