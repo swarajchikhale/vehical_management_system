@@ -3,9 +3,14 @@ import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 
 export const Toast = ({ message, type = 'success', onClose, duration = 4000 }) => {
   const [progress, setProgress] = useState(100);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (!message || !onClose) return;
+    setProgress(100);
+  }, [message]);
+
+  useEffect(() => {
+    if (!message || !onClose || isPaused) return;
     const interval = 50;
     const step = (interval / duration) * 100;
     const timer = setInterval(() => {
@@ -20,7 +25,7 @@ export const Toast = ({ message, type = 'success', onClose, duration = 4000 }) =
     }, interval);
 
     return () => clearInterval(timer);
-  }, [message, onClose, duration]);
+  }, [message, onClose, duration, isPaused]);
 
   if (!message) return null;
 
@@ -32,6 +37,10 @@ export const Toast = ({ message, type = 'success', onClose, duration = 4000 }) =
 
   return (
     <div
+      role="status"
+      aria-live="polite"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
       style={{
         position: 'fixed',
         bottom: '2rem',
