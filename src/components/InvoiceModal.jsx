@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { formatINR, formatDateIN } from '../utils/formatters';
+import { formatINR, formatDateIN, formatGstBreakdown } from '../utils/formatters';
 import { FileText, Printer, CheckCircle, Clock, X, DollarSign, Download } from 'lucide-react';
 
 export const InvoiceModal = ({ bill, onClose }) => {
@@ -145,8 +145,23 @@ export const InvoiceModal = ({ bill, onClose }) => {
                 <span>Subtotal:</span>
                 <span>{formatINR(bill.subtotal)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.3rem 0', color: '#4b5563' }}>
-                <span>GST / Tax (18%):</span>
+              {(() => {
+                const { cgst, sgst } = formatGstBreakdown(bill.subtotal);
+                return (
+                  <>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.25rem 0', color: '#6b7280', fontSize: '0.82rem' }}>
+                      <span>CGST (9%):</span>
+                      <span>{formatINR(cgst)}</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.25rem 0', color: '#6b7280', fontSize: '0.82rem' }}>
+                      <span>SGST (9%):</span>
+                      <span>{formatINR(sgst)}</span>
+                    </div>
+                  </>
+                );
+              })()}
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.3rem 0', color: '#4b5563', fontWeight: 600 }}>
+                <span>Total GST (18%):</span>
                 <span>{formatINR(bill.tax_amount)}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.6rem 0', borderTop: '2px solid #111827', fontWeight: 800, fontSize: '1.1rem', color: '#111827', marginTop: '0.4rem' }}>
