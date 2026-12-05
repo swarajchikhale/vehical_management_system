@@ -182,12 +182,10 @@ This project is licensed under the **MIT License**.
 
 ---
 
-## 📜 Recent Release Commits (v3.11.0 - GST Split Utilities, Accessible Toasts & Admin Date Standardization)
+## 📜 Recent Release Commits (v3.12.0 - Itemized CGST/SGST Invoicing & Interactive Footer Support)
 
-1. `Add CGST and SGST 18% split calculation helper to formatters` - Adds formatGstBreakdown tax breakdown helper in `src/utils/formatters.js`.
-2. `Add hover pause timer and ARIA live region accessibility to toast component` - Pauses auto-dismiss countdown on mouse hover and resets progress cleanly in `src/components/Toast.jsx`.
-3. `Add active booking and resolved ticket sub-metrics to customer KPI cards` - Displays active reservation and resolved ticket counts in `src/pages/CustomerDashboard.jsx`.
-4. `Standardize booking date formatting in admin reservations oversight table` - Formats booking start and end dates with formatDateIN in `src/pages/AdminDashboard.jsx`.
-5. `Update README architecture documentation and recent commit release log` - Documents v3.11.0 release commits and architecture notes.
+1. `Display itemized CGST and SGST tax split in digital invoice modal` - Integrates formatGstBreakdown to display 9% CGST and 9% SGST lines in `src/components/InvoiceModal.jsx`.
+2. `Add click-to-copy support email action and bump footer badge to v3.12.0` - Extracts shared contact copy handler for hotline/email and updates release pill in `src/components/Footer.jsx`.
+3. `Update README architecture documentation and recent commit release log` - Documents v3.12.0 release commits and architecture notes.
 
 
