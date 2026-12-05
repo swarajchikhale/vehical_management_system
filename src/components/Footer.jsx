@@ -3,15 +3,16 @@ import { Car, Wrench, Shield, Phone, Mail, MapPin, Heart, ArrowUp, Check } from 
 
 export const Footer = ({ setActiveTab }) => {
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleCopyPhone = () => {
-    navigator.clipboard.writeText('+1 (800) 555-DRIVE');
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2000);
+  const handleCopyContact = (value, setCopied) => {
+    navigator.clipboard.writeText(value);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -84,7 +85,7 @@ export const Footer = ({ setActiveTab }) => {
             <h4 style={{ fontSize: '1rem', marginBottom: '1.2rem', color: 'var(--text-main)' }}>Emergency Hotline</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
               <div 
-                onClick={handleCopyPhone} 
+                onClick={() => handleCopyContact('+1 (800) 555-DRIVE', setCopiedPhone)} 
                 title="Click to copy emergency hotline" 
                 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', userSelect: 'none', transition: 'color 0.2s' }}
               >
@@ -92,9 +93,14 @@ export const Footer = ({ setActiveTab }) => {
                 <span style={{ textDecoration: 'underline text-decoration-style-dotted' }}>+1 (800) 555-DRIVE</span>
                 {copiedPhone && <span style={{ fontSize: '0.7rem', color: '#10b981', fontWeight: 700, marginLeft: '0.2rem' }}>Copied!</span>}
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Mail size={16} color="var(--accent-cyan)" />
-                <span>support@drivepulse.com</span>
+              <div 
+                onClick={() => handleCopyContact('support@drivepulse.com', setCopiedEmail)} 
+                title="Click to copy support email" 
+                style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', userSelect: 'none', transition: 'color 0.2s' }}
+              >
+                {copiedEmail ? <Check size={16} color="#10b981" /> : <Mail size={16} color="var(--accent-cyan)" />}
+                <span style={{ textDecoration: 'underline text-decoration-style-dotted' }}>support@drivepulse.com</span>
+                {copiedEmail && <span style={{ fontSize: '0.7rem', color: '#10b981', fontWeight: 700, marginLeft: '0.2rem' }}>Copied!</span>}
               </div>
               <div style={{ fontSize: '0.75rem', color: 'var(--accent-emerald)', fontWeight: 600, marginTop: '0.2rem' }}>
                 ● Mon-Sun 24/7 Support (Avg. ETA &lt; 15 Mins • Live Dispatch Online)
@@ -118,7 +124,7 @@ export const Footer = ({ setActiveTab }) => {
               🛰 Telemetry Ready
             </span>
             <span className="badge badge-assigned" style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem' }}>
-              v3.9.0 Stable
+              v3.12.0 Stable
             </span>
           </div>
           <button
