@@ -153,13 +153,14 @@ export const Vehicles = ({ setActiveTab }) => {
               return (
                 <button
                   key={type}
+                  aria-pressed={selectedType === type}
                   onClick={() => setSelectedType(type)}
                   style={{
                     padding: '0.45rem 0.9rem',
                     borderRadius: 'var(--radius-full)',
                     border: '1px solid var(--border-color)',
                     background: selectedType === type ? 'var(--gradient-primary)' : 'var(--bg-glass)',
-                    color: '#ffffff',
+                    color: selectedType === type ? '#ffffff' : 'var(--text-main)',
                     fontSize: '0.85rem',
                     fontWeight: 600,
                     textTransform: 'capitalize',
@@ -170,7 +171,7 @@ export const Vehicles = ({ setActiveTab }) => {
                   }}
                 >
                   {type}
-                  <span style={{ fontSize: '0.68rem', padding: '0.05rem 0.35rem', borderRadius: '9999px', background: 'rgba(255,255,255,0.2)' }}>
+                  <span style={{ fontSize: '0.68rem', padding: '0.05rem 0.35rem', borderRadius: '9999px', background: selectedType === type ? 'rgba(255,255,255,0.22)' : 'var(--bg-secondary)', color: selectedType === type ? '#ffffff' : 'var(--text-muted)' }}>
                     {count}
                   </span>
                 </button>
