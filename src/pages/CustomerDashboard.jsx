@@ -164,13 +164,14 @@ export const CustomerDashboard = ({ setActiveTab }) => {
               {['all', 'active', 'confirmed', 'completed', 'cancelled'].map(f => (
                 <button
                   key={f}
+                  aria-pressed={bookingFilter === f}
                   onClick={() => setBookingFilter(f)}
                   style={{
                     padding: '0.35rem 0.75rem',
                     borderRadius: 'var(--radius-xs)',
                     border: 'none',
                     background: bookingFilter === f ? 'var(--gradient-primary)' : 'transparent',
-                    color: '#ffffff',
+                    color: bookingFilter === f ? '#ffffff' : 'var(--text-main)',
                     fontSize: '0.8rem',
                     fontWeight: 600,
                     textTransform: 'capitalize',
