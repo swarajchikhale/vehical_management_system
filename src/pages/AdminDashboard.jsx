@@ -292,13 +292,14 @@ export const AdminDashboard = () => {
                   return (
                     <button
                       key={type}
+                      aria-pressed={fleetTypeFilter === type}
                       onClick={() => setFleetTypeFilter(type)}
                       style={{
                         padding: '0.35rem 0.75rem',
                         borderRadius: 'var(--radius-full)',
                         border: '1px solid var(--border-color)',
                         background: fleetTypeFilter === type ? 'var(--gradient-primary)' : 'var(--bg-glass)',
-                        color: '#ffffff',
+                        color: fleetTypeFilter === type ? '#ffffff' : 'var(--text-main)',
                         fontSize: '0.8rem',
                         fontWeight: 600,
                         textTransform: 'capitalize',
@@ -309,7 +310,7 @@ export const AdminDashboard = () => {
                       }}
                     >
                       {type}
-                      <span style={{ fontSize: '0.68rem', padding: '0.05rem 0.35rem', borderRadius: '9999px', background: 'rgba(255,255,255,0.2)' }}>
+                      <span style={{ fontSize: '0.68rem', padding: '0.05rem 0.35rem', borderRadius: '9999px', background: fleetTypeFilter === type ? 'rgba(255,255,255,0.22)' : 'var(--bg-secondary)', color: fleetTypeFilter === type ? '#ffffff' : 'var(--text-muted)' }}>
                         {typeCount}
                       </span>
                     </button>
@@ -553,13 +554,14 @@ export const AdminDashboard = () => {
                   return (
                     <button
                       key={bt}
+                      aria-pressed={billTypeFilter === bt}
                       onClick={() => setBillTypeFilter(bt)}
                       style={{
                         padding: '0.35rem 0.75rem',
                         borderRadius: 'var(--radius-full)',
                         border: '1px solid var(--border-color)',
                         background: billTypeFilter === bt ? 'var(--gradient-primary)' : 'var(--bg-glass)',
-                        color: '#ffffff',
+                        color: billTypeFilter === bt ? '#ffffff' : 'var(--text-main)',
                         fontSize: '0.8rem',
                         fontWeight: 600,
                         textTransform: 'capitalize',
@@ -570,7 +572,7 @@ export const AdminDashboard = () => {
                       }}
                     >
                       {bt}
-                      <span style={{ fontSize: '0.68rem', padding: '0.05rem 0.35rem', borderRadius: '9999px', background: 'rgba(255,255,255,0.2)' }}>{count}</span>
+                      <span style={{ fontSize: '0.68rem', padding: '0.05rem 0.35rem', borderRadius: '9999px', background: billTypeFilter === bt ? 'rgba(255,255,255,0.22)' : 'var(--bg-secondary)', color: billTypeFilter === bt ? '#ffffff' : 'var(--text-muted)' }}>{count}</span>
                     </button>
                   );
                 })}
