@@ -182,10 +182,12 @@ This project is licensed under the **MIT License**.
 
 ---
 
-## 📜 Recent Release Commits (v3.12.0 - Itemized CGST/SGST Invoicing & Interactive Footer Support)
+## 📜 Recent Release Commits (v3.13.0 - Light Theme Contrast, Toast Keyframes & Accessibility)
 
-1. `Display itemized CGST and SGST tax split in digital invoice modal` - Integrates formatGstBreakdown to display 9% CGST and 9% SGST lines in `src/components/InvoiceModal.jsx`.
-2. `Add click-to-copy support email action and bump footer badge to v3.12.0` - Extracts shared contact copy handler for hotline/email and updates release pill in `src/components/Footer.jsx`.
-3. `Update README architecture documentation and recent commit release log` - Documents v3.12.0 release commits and architecture notes.
+1. `Add slideUp toast keyframe, focus-visible rings, and light theme badge contrast` - Adds toast entrance animation, keyboard focus indicators, and light-mode status badge contrast in `src/index.css`.
+2. `Fix light theme contrast and add aria-pressed state to fleet filter pills` - Fixes unselected pill contrast and adds aria-pressed attributes in `src/pages/Vehicles.jsx`.
+3. `Fix light theme filter pill text contrast in admin fleet and billing views` - Updates fleet and invoice filter pill styling for light mode in `src/pages/AdminDashboard.jsx`.
+4. `Fix light theme contrast on customer booking status filter buttons` - Uses theme-aware foreground colors and aria-pressed state in `src/pages/CustomerDashboard.jsx`.
+5. `Update README architecture documentation and recent commit release log` - Documents v3.13.0 release commits and architecture notes.
 
 
