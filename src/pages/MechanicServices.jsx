@@ -168,24 +168,32 @@ export const MechanicServices = ({ setActiveTab }) => {
               <div className="form-group">
                 <label className="form-label">Quick Issue Tags</label>
                 <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                  {quickIssues.map(issue => (
-                    <button
-                      type="button"
-                      key={issue}
-                      onClick={() => setProblemDescription(prev => prev ? `${prev}. ${issue}` : issue)}
-                      style={{
-                        padding: '0.35rem 0.65rem',
-                        fontSize: '0.78rem',
-                        borderRadius: 'var(--radius-sm)',
-                        background: 'var(--bg-secondary)',
-                        border: '1px solid var(--border-color)',
-                        color: 'var(--text-muted)',
-                        cursor: 'pointer'
-                      }}
-                    >
-                      + {issue}
-                    </button>
-                  ))}
+                  {quickIssues.map(issue => {
+                    const isSelected = problemDescription.includes(issue);
+                    return (
+                      <button
+                        type="button"
+                        key={issue}
+                        aria-pressed={isSelected}
+                        onClick={() => {
+                          if (isSelected) return;
+                          setProblemDescription(prev => prev ? `${prev}. ${issue}` : issue);
+                        }}
+                        style={{
+                          padding: '0.35rem 0.65rem',
+                          fontSize: '0.78rem',
+                          borderRadius: 'var(--radius-sm)',
+                          background: isSelected ? 'rgba(245, 158, 11, 0.16)' : 'var(--bg-secondary)',
+                          border: isSelected ? '1px solid var(--accent-amber)' : '1px solid var(--border-color)',
+                          color: isSelected ? 'var(--accent-amber)' : 'var(--text-muted)',
+                          fontWeight: isSelected ? 600 : 400,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {isSelected ? '✓' : '+'} {issue}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
