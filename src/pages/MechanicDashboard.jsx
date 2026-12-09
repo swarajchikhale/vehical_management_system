@@ -112,13 +112,14 @@ export const MechanicDashboard = () => {
             return (
               <button
                 key={st}
+                aria-pressed={statusFilter === st}
                 onClick={() => setStatusFilter(st)}
                 style={{
                   padding: '0.35rem 0.75rem',
                   borderRadius: 'var(--radius-xs)',
                   border: 'none',
                   background: statusFilter === st ? 'var(--gradient-primary)' : 'transparent',
-                  color: '#ffffff',
+                  color: statusFilter === st ? '#ffffff' : 'var(--text-main)',
                   fontSize: '0.8rem',
                   fontWeight: 600,
                   textTransform: 'capitalize',
@@ -129,7 +130,7 @@ export const MechanicDashboard = () => {
                 }}
               >
                 {st.replace('_', ' ')}
-                <span style={{ fontSize: '0.68rem', padding: '0.05rem 0.35rem', borderRadius: '9999px', background: 'rgba(255,255,255,0.2)' }}>{count}</span>
+                <span style={{ fontSize: '0.68rem', padding: '0.05rem 0.35rem', borderRadius: '9999px', background: statusFilter === st ? 'rgba(255,255,255,0.22)' : 'var(--bg-secondary)', color: statusFilter === st ? '#ffffff' : 'var(--text-muted)' }}>{count}</span>
               </button>
             );
           })}
