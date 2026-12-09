@@ -344,6 +344,9 @@ textarea:focus-visible {
   body * {
     visibility: hidden;
   }
+  .no-print {
+    display: none !important;
+  }
   #printable-invoice, #printable-invoice * {
     visibility: visible;
   }
@@ -362,5 +365,24 @@ textarea:focus-visible {
     backdrop-filter: none !important;
     position: static !important;
   }
+}
+
+/* Minimalist Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
 }
 
