@@ -28,14 +28,14 @@ export const InvoiceModal = ({ bill, onClose }) => {
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label="Digital Tax Invoice">
       <div 
         className="modal-content fade-in" 
         onClick={(e) => e.stopPropagation()}
         style={{ maxWidth: '620px', background: '#ffffff', color: '#1f2937', padding: '2.5rem' }}
       >
         {/* Header Bar (No Print) */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', borderBottom: '1px solid #e5e7eb', paddingBottom: '1rem' }}>
+        <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', borderBottom: '1px solid #e5e7eb', paddingBottom: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#4f46e5', fontWeight: 700 }}>
               <FileText size={22} />
