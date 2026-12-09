@@ -20,18 +20,22 @@ export const AdminDashboard = () => {
   const [fleetStatusFilter, setFleetStatusFilter] = useState('all');
   const [fleetSearchTerm, setFleetSearchTerm] = useState('');
 
-  // New vehicle form state
-  const [newVehicle, setNewVehicle] = useState({
+  const initialVehicleForm = {
     vehicle_name: '',
     vehicle_type: 'car',
     brand: '',
     model: '',
     year: 2024,
     license_plate: '',
-    rent_price: 50,
+    rent_price: 3500,
+    fuel_type: 'petrol',
+    transmission: 'automatic',
     image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80',
     description: ''
-  });
+  };
+
+  // New vehicle form state
+  const [newVehicle, setNewVehicle] = useState(initialVehicleForm);
 
   // Calculate Metrics
   const totalRevenue = bills.reduce((acc, curr) => acc + (Number(curr.total_amount) || 0), 0);
@@ -68,17 +72,7 @@ export const AdminDashboard = () => {
     e.preventDefault();
     addVehicle(newVehicle);
     setShowAddVehicleModal(false);
-    setNewVehicle({
-      vehicle_name: '',
-      vehicle_type: 'car',
-      brand: '',
-      model: '',
-      year: 2024,
-      license_plate: '',
-      rent_price: 3500,
-      image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80',
-      description: ''
-    });
+    setNewVehicle(initialVehicleForm);
   };
 
   const handleExportCSV = () => {
@@ -703,10 +697,43 @@ export const AdminDashboard = () => {
                   <input 
                     type="number" 
                     className="form-control" 
+                    min="500"
+                    step="100"
                     value={newVehicle.rent_price}
                     onChange={(e) => setNewVehicle({ ...newVehicle, rent_price: Number(e.target.value) })}
                     required 
                   />
+                </div>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div className="form-group">
+                  <label className="form-label">Fuel / Powertrain</label>
+                  <select
+                    className="form-select"
+                    value={newVehicle.fuel_type}
+                    onChange={(e) => setNewVehicle({ ...newVehicle, fuel_type: e.target.value })}
+                  >
+                    <option value="petrol">Premium Petrol</option>
+                    <option value="diesel">Turbo Diesel</option>
+                    <option value="electric">Electric (EV)</option>
+                    <option value="hybrid">Hybrid Petrol</option>
+                    <option value="cng">Eco CNG</option>
+                  </select>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label">Transmission</label>
+                  <select
+                    className="form-select"
+                    value={newVehicle.transmission}
+                    onChange={(e) => setNewVehicle({ ...newVehicle, transmission: e.target.value })}
+                  >
+                    <option value="automatic">Automatic</option>
+                    <option value="manual">6-Speed Manual</option>
+                    <option value="cvt">CVT Automatic</option>
+                    <option value="dct">Dual-Clutch (DCT)</option>
+                  </select>
                 </div>
               </div>
 
