@@ -182,12 +182,13 @@ This project is licensed under the **MIT License**.
 
 ---
 
-## 📜 Recent Release Commits (v3.13.0 - Light Theme Contrast, Toast Keyframes & Accessibility)
+## 📜 Recent Release Commits (v3.14.0 - Light Theme Dispatch Contrast, Fleet Modal Controls & Print Layout)
 
-1. `Add slideUp toast keyframe, focus-visible rings, and light theme badge contrast` - Adds toast entrance animation, keyboard focus indicators, and light-mode status badge contrast in `src/index.css`.
-2. `Fix light theme contrast and add aria-pressed state to fleet filter pills` - Fixes unselected pill contrast and adds aria-pressed attributes in `src/pages/Vehicles.jsx`.
-3. `Fix light theme filter pill text contrast in admin fleet and billing views` - Updates fleet and invoice filter pill styling for light mode in `src/pages/AdminDashboard.jsx`.
-4. `Fix light theme contrast on customer booking status filter buttons` - Uses theme-aware foreground colors and aria-pressed state in `src/pages/CustomerDashboard.jsx`.
-5. `Update README architecture documentation and recent commit release log` - Documents v3.13.0 release commits and architecture notes.
+1. `Fix light theme contrast and add aria-pressed state to mechanic filter pills` - Updates inactive filter button text and count badge contrast in `src/pages/MechanicDashboard.jsx`.
+2. `Add fuel and transmission selectors and normalize default price in add vehicle modal` - Deduplicates initial vehicle state and adds powertrain/transmission selectors in `src/pages/AdminDashboard.jsx`.
+3. `Add no-print rule and minimalist scrollbar styling to global stylesheet` - Hides non-invoice UI controls during print and styles custom scrollbars in `src/index.css`.
+4. `Add dialog ARIA attributes and no-print toolbar class to invoice modal` - Improves print output and screen-reader dialog semantics in `src/components/InvoiceModal.jsx`.
+5. `Highlight active quick issue tags and prevent duplicate appends in mechanic form` - Marks selected symptom tags active and avoids duplicate insertions in `src/pages/MechanicServices.jsx`.
+6. `Update README architecture documentation and recent commit release log` - Documents v3.14.0 release commits and architecture notes.
 
 
